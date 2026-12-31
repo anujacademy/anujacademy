@@ -16,6 +16,37 @@ export const SITE_CONFIG = {
   bannerLogo: "/images/anuj-academy-banner.png",
   heroImage: "/images/classroom-hero.jpg",
   mentorshipImage: "/images/mentorship-study.jpg",
+  founderImage: "/images/anuj-sir.webp",
+  address: "Lakhanipur (Hanuman Mandir)",
+  mapsQuery: "Anuj Academy, Lakhanipur, Hanuman Mandir",
+};
+
+export const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  SITE_CONFIG.mapsQuery
+)}`;
+
+export const SOCIAL_LINKS = [
+  { id: "youtube", label: "YouTube", handle: "@ANUJACADEMY", href: "https://www.youtube.com/@ANUJACADEMY" },
+  { id: "facebook", label: "Facebook", handle: "anujacademy1", href: "https://www.facebook.com/anujacademy1" },
+  { id: "instagram", label: "Instagram", handle: "@anujacademy", href: "https://www.instagram.com/anujacademy" },
+  { id: "telegram", label: "Telegram", handle: "@anujacademy", href: "https://t.me/anujacademy" },
+  { id: "x", label: "X", handle: "@anujacademy", href: "https://x.com/anujacademy" },
+  { id: "whatsapp", label: "WhatsApp", handle: "9576024034", href: "https://wa.me/919576024034" },
+];
+
+export const NEW_BATCH_NOTICE = {
+  title: "New Batch Admission Notice",
+  classes: "Class 9th & 10th",
+  startDate: "2026-12-21",
+  startDateLabel: "Monday, 21 December 2026",
+  hindiLine: "का नया बैच सोमवार से प्रारंभ",
+  features: [
+    "NCERT Based Concept Clarity",
+    "Regular Classes & Test Series",
+    "Chapter-wise Practice",
+    "Board Exam Special Preparation",
+    "Experienced & Dedicated Faculty",
+  ],
 };
 
 export const NAV_LINKS = [
@@ -167,68 +198,56 @@ export const METHODOLOGY_PILLARS = [
   },
 ];
 
-export const RESULTS_HIGHLIGHTS = [
-  {
-    metric: "95%+",
-    title: "Board Distinction Ratio",
-    detail: "Consistent 90%+ & 95%+ subject scores across Class 10th & 12th Board examinations.",
-  },
-  {
-    metric: "30+",
-    title: "Weekly Test Series",
-    detail: "Full-syllabus mock tests and unit assessments conducted every academic session.",
-  },
-  {
-    metric: "100%",
-    title: "Syllabus Completion",
-    detail: "Structured academic calendar finishes coursework 2 months early for revision.",
-  },
-  {
-    metric: "4 Tracks",
-    title: "Unified Coaching Hub",
-    detail: "Dedicated mentors for 9th, 10th, 10+2 and General Competitive Examinations.",
-  },
+export const MATRIC_RESULTS_YEAR = 2024;
+export const MATRIC_TOTAL_MARKS = 500;
+export const FIRST_DIVISION_COUNT = 20;
+
+export const MATRIC_TOPPERS_2024 = [
+  { name: "Shahin Kaushar", marks: 417, photo: "/images/toppers-2024/shahin-kaushar.webp" },
+  { name: "Abhinaw Ashish", marks: 406, photo: "/images/toppers-2024/abhinaw-ashish.webp" },
+  { name: "Aakriti Kumari", marks: 387, photo: "/images/toppers-2024/aakriti-kumari.webp" },
+  { name: "Rakesh Kumar Yadav", marks: 385, photo: "/images/toppers-2024/rakesh-kumar-yadav.webp" },
+  { name: "Ujjawal Kumar", marks: 370, photo: "/images/toppers-2024/ujjawal-kumar.webp" },
+  { name: "Gudiya Kumari", marks: 312, photo: "/images/toppers-2024/gudiya-kumari.webp" },
+  { name: "Vishal Kumar", marks: 272, photo: "/images/toppers-2024/vishal-kumar.webp" },
 ];
 
-export const TOPPER_STORIES = [
+export function marksPercent(marks) {
+  return Math.round((marks / MATRIC_TOTAL_MARKS) * 1000) / 10;
+}
+
+export const RESULTS_HIGHLIGHTS = [
   {
-    name: "Aarav Sharma",
-    program: "Class 10th Board Batch",
-    achievement: "96.4% Aggregate (99 in Mathematics)",
-    quote:
-      "The pre-board test series and step-by-step NCERT revision sheets removed all exam fear. Every single doubt was solved the same day.",
+    metric: "417",
+    title: "Highest Matric Score",
+    detail: `Shahin Kaushar topped our ${MATRIC_RESULTS_YEAR} matric batch with 417 marks.`,
   },
   {
-    name: "Priya Verma",
-    program: "Class 12th (10+2) Science",
-    achievement: "94.8% in PCM Boards",
-    quote:
-      "Physics numericals and Organic Chemistry mechanisms became my strongest scoring areas thanks to regular practice sheets at Anuj Academy.",
+    metric: "4",
+    title: "Students Scored 380+",
+    detail: "Shahin, Abhinaw, Aakriti and Rakesh all crossed 380 marks.",
   },
   {
-    name: "Rohit Kumar",
-    program: "General Competitive Batch",
-    achievement: "Qualified SSC CHSL & Railway Tier-I",
-    quote:
-      "Weekly speed tests taught me how to manage time under pressure. The Quantitative Aptitude and Reasoning shortcuts saved crucial minutes.",
+    metric: `${FIRST_DIVISION_COUNT}+`,
+    title: "First Division Results",
+    detail: `More than ${FIRST_DIVISION_COUNT} students secured first division in matric ${MATRIC_RESULTS_YEAR}.`,
   },
   {
-    name: "Neha Kumari",
-    program: "Class 9th & 10th Foundation",
-    achievement: "95.2% in Class 10th Boards",
-    quote:
-      "Joining in Class 9th gave me a huge head start. Teachers checked our notebooks weekly and guided us on how to present board answers cleanly.",
+    metric: String(MATRIC_RESULTS_YEAR),
+    title: "Matric Toppers",
+    detail: "Results earned through NCERT-based teaching, regular tests and chapter-wise practice.",
   },
 ];
 
 export const FACULTY_PROFILES = [
   {
     name: "Anuj Sir",
-    role: "Founder & Senior Mathematics Mentor",
-    experience: "10+ Years Teaching Experience",
-    focus: "Class 9th–12th Mathematics & Competitive Quantitative Aptitude",
+    role: "Founder & Director",
+    experience: "MA Geography, B.Ed",
+    focus: "Class 9th & 10th Board Preparation and General Competitive Exams",
     summary:
-      "Known for breaking complex algebraic, calculus, and arithmetic problems into intuitive visual steps that build lasting confidence.",
+      "Leads every batch with NCERT-based concept clarity, regular tests and chapter-wise practice. Get better guidance, achieve greater success.",
+    photo: "/images/anuj-sir.webp",
   },
   {
     name: "Science & 10+2 Faculty Wing",
@@ -334,3 +353,13 @@ export const FAQS = [
       "You can call or WhatsApp directly at 9576024034, or email us at anujacademy1@gmail.com. Our team will share the latest batch timings and transparent fee details.",
   },
 ];
+
+/**
+ * Wording for the batch notice relative to a given date (YYYY-MM-DD strings compare safely).
+ */
+export function batchStatus(notice, today = new Date().toISOString().slice(0, 10)) {
+  if (today < notice.startDate) {
+    return { started: false, label: `Starts ${notice.startDateLabel}` };
+  }
+  return { started: true, label: `Started ${notice.startDateLabel} · Admissions still open` };
+}

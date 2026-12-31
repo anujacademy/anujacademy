@@ -6,17 +6,17 @@ import ContactBanner from "@/components/ContactBanner";
 export const metadata = {
   title: "Results & Student Achievements",
   description:
-    "See student results, board toppers in Class 10th and 12th, and competitive exam selections at Anuj Academy (anujacademy.in).",
+    "Matric 2024 toppers of Anuj Academy (anujacademy.in): Shahin Kaushar 417, Abhinaw Ashish 406, Aakriti Kumari 387 and 20+ first division results.",
 };
 
 export default function ResultsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Results & Track Record"
+        eyebrow="Matric 2024 Results"
         currentPage="Results"
-        title="Consistent Excellence in Boards & Competitive Exams"
-        description="Behind every high percentage and exam selection is a disciplined routine of concept lectures, weekly OMR/subjective tests, and timely doubt resolution."
+        title="Proud of Our Matric 2024 Toppers"
+        description="Seven toppers and 20+ first division results, earned through NCERT-based classes, regular tests and chapter-wise practice."
       />
       <ResultsShowcase showMetricsBar={true} compact={false} />
       <WhyAnujAcademy />
