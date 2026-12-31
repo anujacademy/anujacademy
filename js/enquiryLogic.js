@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from "./siteData";
+import { SITE_CONFIG } from "./siteData.js";
 
 /**
  * Pure JavaScript validation, message formatting, and direct WhatsApp/Email URL builders
