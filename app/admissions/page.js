@@ -1,5 +1,6 @@
 import PageHeader from "@/components/PageHeader";
 import AdmissionSchedule from "@/components/AdmissionSchedule";
+import BatchNotice from "@/components/BatchNotice";
 import EnquiryForm from "@/components/EnquiryForm";
 import FaqSection from "@/components/FaqSection";
 import { SITE_CONFIG } from "@/js/siteData";
@@ -21,6 +22,7 @@ export default function AdmissionsPage() {
         description="Attend 3 free demo classes before enrolling. Reserve your seat online or speak directly with our admissions desk at 9576024034."
       />
 
+      <BatchNotice />
       <AdmissionSchedule />
 
       <section className="sectionAlt">

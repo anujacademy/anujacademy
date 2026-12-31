@@ -1,6 +1,7 @@
 import PageHeader from "@/components/PageHeader";
 import EnquiryForm from "@/components/EnquiryForm";
-import { SITE_CONFIG } from "@/js/siteData";
+import SocialLinks from "@/components/SocialLinks";
+import { MAPS_LINK, SITE_CONFIG } from "@/js/siteData";
 import styles from "./contact.module.css";
 
 export const metadata = {
@@ -68,6 +69,28 @@ export default function ContactPage() {
                   Write to us for syllabus details, fee structure, or parent
                   meeting appointments.
                 </p>
+              </div>
+
+              <div className={styles.infoCard}>
+                <span className={styles.cardLabel}>Academy Address</span>
+                <p id="contact-page-address" className={styles.cardPrimaryValue}>
+                  {SITE_CONFIG.address}
+                </p>
+                <div className={styles.cardActions}>
+                  <a
+                    href={MAPS_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btnOutline"
+                  >
+                    Get Directions
+                  </a>
+                </div>
+              </div>
+
+              <div className={styles.infoCard}>
+                <span className={styles.cardLabel}>Follow &amp; Message Us</span>
+                <SocialLinks showHandles />
               </div>
 
               <div className={styles.infoCard}>
