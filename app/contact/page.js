@@ -84,7 +84,7 @@ export default function ContactPage() {
           <div className={styles.formCol}>
             <EnquiryForm
               heading="Send an Admission or Counseling Message"
-              subtitle="Fill in your details and send directly via WhatsApp (9576024034) or Email (anujacademy1@gmail.com)."
+              subtitle="Fill in your details and send. Our counseling desk receives your message instantly and will call you back."
             />
           </div>
         </div>

@@ -14,18 +14,22 @@ import styles from "./EnquiryForm.module.css";
 const INITIAL_FORM = {
   studentName: "",
   phone: "",
+  email: "",
   program: ENQUIRY_PROGRAM_OPTIONS[0],
   preferredBatch: "Morning Batch",
   message: "",
+  website: "",
 };
 
 export default function EnquiryForm({
   heading = "Book a Free Demo Class or Request Callback",
-  subtitle = "Fill in the student details below. You can send your enquiry immediately via WhatsApp or Email to our counseling desk.",
+  subtitle = "Fill in the student details below and our counseling desk will get back to you shortly.",
 }) {
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [submittedState, setSubmittedState] = useState(null);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState("");
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -35,8 +39,10 @@ export default function EnquiryForm({
     }
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSending) return;
+
     const validation = validateEnquiryForm(formData);
 
     if (!validation.isValid) {
@@ -45,12 +51,38 @@ export default function EnquiryForm({
     }
 
     setErrors({});
-    setSubmittedState({
-      refCode: generateReferenceCode(),
-      whatsappUrl: buildWhatsAppEnquiryUrl(formData),
-      emailUrl: buildEmailEnquiryUrl(formData),
-      snapshot: { ...formData },
-    });
+    setSendError("");
+    setIsSending(true);
+
+    try {
+      const response = await fetch("/api/contact/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.ok) {
+        if (result.errors) setErrors(result.errors);
+        setSendError(
+          result.error ||
+            (result.errors
+              ? "Please correct the highlighted fields."
+              : "We could not send your enquiry. Please try WhatsApp or call us.")
+        );
+        return;
+      }
+
+      setSubmittedState({
+        refCode: result.refCode || generateReferenceCode(),
+        whatsappUrl: buildWhatsAppEnquiryUrl(formData),
+        snapshot: { ...formData },
+      });
+    } catch {
+      setSendError("Network error. Please check your connection or contact us on WhatsApp.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -61,14 +93,14 @@ export default function EnquiryForm({
       {submittedState ? (
         <div id="enquiry-confirmation-card" className={styles.successCard}>
           <div className={styles.successBadge}>
-            Enquiry Prepared • Ref {submittedState.refCode}
+            Enquiry Sent • Ref {submittedState.refCode}
           </div>
           <h3>Thank you, {submittedState.snapshot.studentName}!</h3>
           <p>
             Your enquiry for <strong>{submittedState.snapshot.program}</strong> (
-            {submittedState.snapshot.preferredBatch}) is ready. Complete instant
-            delivery to our office using WhatsApp or Email below, or call us
-            directly on <strong>{SITE_CONFIG.phone}</strong>.
+            {submittedState.snapshot.preferredBatch}) has reached our counseling
+            desk. We will call you back soon. For a faster reply, you can also
+            message us on WhatsApp or call <strong>{SITE_CONFIG.phone}</strong>.
           </p>
 
           <div className={styles.successActions}>
@@ -79,14 +111,7 @@ export default function EnquiryForm({
               rel="noopener noreferrer"
               className="btnPrimary"
             >
-              Send via WhatsApp ({SITE_CONFIG.phone})
-            </a>
-            <a
-              id="enquiry-send-email"
-              href={submittedState.emailUrl}
-              className="btnSecondary"
-            >
-              Send via Email ({SITE_CONFIG.email})
+              Also message on WhatsApp
             </a>
             <button
               id="enquiry-reset-btn"
@@ -141,6 +166,37 @@ export default function EnquiryForm({
                 <span className={styles.errorText}>{errors.phone}</span>
               )}
             </div>
+          </div>
+
+          <div className={styles.fieldGroup}>
+            <label htmlFor="enquiry-email" className={styles.label}>
+              Email (Optional)
+            </label>
+            <input
+              id="enquiry-email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="So we can reply by email"
+              className={styles.input}
+            />
+            {errors.email && (
+              <span className={styles.errorText}>{errors.email}</span>
+            )}
+          </div>
+
+          <div className={styles.honeypot} aria-hidden="true">
+            <label htmlFor="enquiry-website">Website</label>
+            <input
+              id="enquiry-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={formData.website}
+              onChange={handleChange}
+            />
           </div>
 
           <div className={styles.fieldRow}>
@@ -199,9 +255,33 @@ export default function EnquiryForm({
             />
           </div>
 
+          {sendError && (
+            <div id="enquiry-send-error" className={styles.sendError} role="alert">
+              <p>{sendError}</p>
+              <div className={styles.sendErrorActions}>
+                <a
+                  href={buildWhatsAppEnquiryUrl(formData)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btnOutline"
+                >
+                  Send via WhatsApp
+                </a>
+                <a href={buildEmailEnquiryUrl(formData)} className="btnOutline">
+                  Send via Email App
+                </a>
+              </div>
+            </div>
+          )}
+
           <div className={styles.submitRow}>
-            <button id="enquiry-submit-btn" type="submit" className="btnPrimary">
-              Prepare Enquiry &amp; Book Demo
+            <button
+              id="enquiry-submit-btn"
+              type="submit"
+              className="btnPrimary"
+              disabled={isSending}
+            >
+              {isSending ? "Sending…" : "Send Enquiry & Book Demo"}
             </button>
             <span className={styles.helperNote}>
               Or call directly:{" "}
