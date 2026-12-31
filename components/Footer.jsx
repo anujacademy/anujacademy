@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { NAV_LINKS, SITE_CONFIG } from "@/js/siteData";
+import { MAPS_LINK, NAV_LINKS, SITE_CONFIG } from "@/js/siteData";
+import SocialLinks from "./SocialLinks";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
@@ -21,6 +22,9 @@ export default function Footer() {
             Boards and General Competitive Examinations with structured testing,
             concept clarity, and personal mentorship.
           </p>
+          <div className={styles.socialRow}>
+            <SocialLinks variant="dark" />
+          </div>
         </div>
 
         <div className={styles.linksCol}>
@@ -73,10 +77,15 @@ export default function Footer() {
               <span className={styles.contactLabel}>Email Address</span>
               <span className={styles.contactValue}>{SITE_CONFIG.email}</span>
             </a>
-            <div className={styles.contactItem}>
-              <span className={styles.contactLabel}>Official Website</span>
-              <span className={styles.contactValue}>{SITE_CONFIG.domain}</span>
-            </div>
+            <a
+              href={MAPS_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.contactItem}
+            >
+              <span className={styles.contactLabel}>Address</span>
+              <span className={styles.contactValue}>{SITE_CONFIG.address}</span>
+            </a>
             <div className={styles.contactItem}>
               <span className={styles.contactLabel}>Batch Hours</span>
               <span className={styles.contactSub}>{SITE_CONFIG.timings}</span>
