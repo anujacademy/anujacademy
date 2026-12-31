@@ -1,0 +1,44 @@
+:root {
+  /* Brand Palette derived from Anuj Academy Official Logo */
+  --color-crimson: #e62e25;
+  --color-crimson-dark: #c41e16;
+  --color-crimson-soft: #fdf0ef;
+  --color-charcoal: #121417;
+  --color-charcoal-soft: #1f2328;
+  --color-ink: #1a1d21;
+  --color-ink-muted: #525965;
+  --color-ink-subtle: #6e7683;
+
+  /* Secondary Accents from Circular Emblem */
+  --color-teal: #007980;
+  --color-teal-soft: #ebf6f7;
+  --color-gold: #d99116;
+  --color-gold-soft: #fef7e8;
+  --color-leaf: #55a61d;
+
+  /* Surfaces & Borders */
+  --color-white: #ffffff;
+  --color-surface: #faf9f7;
+  --color-surface-alt: #f3f2ef;
+  --color-border: #e3e1dc;
+  --color-border-strong: #cbc7bf;
+
+  /* Typography */
+  --font-display: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --container-pad: clamp(1rem, 3vw, 2rem);
+  --section-pad: clamp(3.5rem, 6vw, 5.5rem);
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-xs: 0 1px 2px rgba(18, 20, 23, 0.05);
+  --shadow-sm: 0 4px 14px rgba(18, 20, 23, 0.06);
+  --shadow-md: 0 12px 30px rgba(18, 20, 23, 0.08);
+  --transition-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

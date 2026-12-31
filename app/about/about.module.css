@@ -1,0 +1,88 @@
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.storyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.storyCol h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+}
+
+.storyCol p {
+  color: var(--color-ink-muted);
+  font-size: 1.02rem;
+}
+
+.quickLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.identityCol {
+  display: flex;
+  justify-content: center;
+}
+
+.crestCard {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.crestImage {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 0.25rem;
+}
+
+.motto {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-crimson);
+}
+
+.spec {
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+  max-width: 340px;
+}
+
+.crestContact {
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
+
+@media (max-width: 860px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+  }
+}

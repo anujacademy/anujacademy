@@ -1,0 +1,287 @@
+.headerWrapper {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-xs);
+}
+
+.topBar {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  font-size: 0.82rem;
+  border-bottom: 2px solid var(--color-crimson);
+}
+
+.topBarInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+}
+
+.topNotice {
+  color: #e4e6eb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topNotice strong {
+  color: var(--color-white);
+}
+
+.topContacts {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.topLink {
+  color: #ffffff;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.topLink:hover {
+  color: #ff9c97;
+}
+
+.divider {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.navBar {
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.brandEmblem {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.brandTextGroup {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brandTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.22rem;
+  letter-spacing: 0.01em;
+}
+
+.brandFirst {
+  color: var(--color-charcoal);
+}
+
+.brandSecond {
+  color: var(--color-crimson);
+}
+
+.brandTagline {
+  font-family: var(--font-display);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-top: 2px;
+}
+
+.taglineRed {
+  color: var(--color-crimson);
+}
+
+.taglineBlack {
+  color: var(--color-charcoal);
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 0.35rem;
+}
+
+.navLink {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.navLink:hover {
+  color: var(--color-charcoal);
+  background-color: var(--color-surface);
+}
+
+.navLinkActive {
+  color: var(--color-crimson);
+  background-color: var(--color-crimson-soft);
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.callBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-charcoal);
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.callBadge:hover {
+  border-color: var(--color-crimson);
+  background-color: var(--color-crimson-soft);
+}
+
+.callIcon {
+  color: var(--color-crimson);
+}
+
+.menuToggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.hamburgerLine {
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-charcoal);
+  border-radius: 2px;
+}
+
+.mobileDrawer {
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  padding-block: 1rem 1.25rem;
+}
+
+.mobileList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.mobileLink {
+  display: block;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.mobileLinkActive {
+  background-color: var(--color-crimson-soft);
+  color: var(--color-crimson);
+}
+
+.mobileFooterActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+@media (max-width: 980px) {
+  .desktopNav {
+    display: none;
+  }
+
+  .callBadge {
+    display: none;
+  }
+
+  .menuToggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 680px) {
+  .topNotice {
+    display: none;
+  }
+
+  .topBarInner {
+    justify-content: center;
+    font-size: 0.78rem;
+  }
+
+  .navInner {
+    min-height: 66px;
+    gap: 0.5rem;
+  }
+
+  .brandEmblem {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brandTitle {
+    font-size: 1.04rem;
+  }
+
+  .brandTagline {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .desktopEnquireBtn {
+    display: none;
+  }
+
+  .mobileFooterActions {
+    grid-template-columns: 1fr;
+  }
+}

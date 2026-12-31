@@ -1,0 +1,110 @@
+.topRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 2rem;
+}
+
+.statCard {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
+}
+
+.statMetric {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--color-crimson);
+  margin-bottom: 0.35rem;
+}
+
+.statTitle {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.statDetail {
+  font-size: 0.89rem;
+  color: var(--color-ink-muted);
+}
+
+.storiesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+}
+
+.storyCard {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.achievementPill {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  background-color: var(--color-gold-soft);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+}
+
+.quote {
+  font-size: 0.98rem;
+  color: var(--color-ink);
+  line-height: 1.65;
+}
+
+.authorFooter {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.authorName {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+.authorProgram {
+  font-size: 0.84rem;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 960px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .storiesGrid,
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}

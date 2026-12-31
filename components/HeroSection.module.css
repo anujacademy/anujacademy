@@ -1,0 +1,193 @@
+.hero {
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-white) 100%);
+  border-bottom: 1px solid var(--color-border);
+  padding-top: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.bannerLockup {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.9rem;
+  box-shadow: var(--shadow-xs);
+  margin-bottom: 1.35rem;
+  max-width: 470px;
+}
+
+.heroBannerLogo {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.heroTitle {
+  font-size: clamp(2rem, 3.8vw, 3.05rem);
+  line-height: 1.15;
+  color: var(--color-charcoal);
+  margin-bottom: 1rem;
+}
+
+.accentText {
+  color: var(--color-crimson);
+}
+
+.heroLead {
+  font-size: 1.08rem;
+  color: var(--color-ink-muted);
+  max-width: 590px;
+  margin-bottom: 1.65rem;
+}
+
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.directStrip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+}
+
+.inlineLink {
+  color: var(--color-charcoal);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inlineLink:hover {
+  color: var(--color-crimson);
+}
+
+.heroVisual {
+  position: relative;
+}
+
+.imageFrame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-charcoal);
+}
+
+.classroomPhoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.emblemOverlay {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.overlayEmblem {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.overlayTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-charcoal);
+}
+
+.overlaySub {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-crimson);
+}
+
+.metricsStrip {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  border-top: 3px solid var(--color-crimson);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.metricItem {
+  padding: 1.35rem 1rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.metricItem:last-child {
+  border-right: none;
+}
+
+.metricValue {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  color: var(--color-white);
+  margin-bottom: 0.2rem;
+}
+
+.metricLabel {
+  font-size: 0.86rem;
+  color: #cbd2dc;
+}
+
+@media (max-width: 960px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metricItem {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (max-width: 540px) {
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricItem {
+    border-right: none;
+  }
+}
