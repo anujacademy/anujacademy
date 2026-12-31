@@ -1,4 +1,5 @@
 import HeroSection from "@/components/HeroSection";
+import BatchNotice from "@/components/BatchNotice";
 import CourseCatalog from "@/components/CourseCatalog";
 import WhyAnujAcademy from "@/components/WhyAnujAcademy";
 import ResultsShowcase from "@/components/ResultsShowcase";
@@ -15,6 +16,7 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
+      <BatchNotice />
       <CourseCatalog showSearch={false} limit={4} />
       <WhyAnujAcademy />
       <ResultsShowcase showMetricsBar={true} compact={true} />
